@@ -61,7 +61,7 @@ class AdminTest extends TestCase
 
     // ---------- Phân quyền ----------
 
-    public function test_khach_hang_khong_vao_duoc_trang_quan_tri(): void
+    public function test_TC_031_khach_hang_khong_vao_duoc_trang_quan_tri(): void
     {
         $customer = User::factory()->create();
 
@@ -72,7 +72,7 @@ class AdminTest extends TestCase
         $this->assertSame(0, Product::count());
     }
 
-    public function test_nhan_vien_quan_ly_hang_va_don_nhung_khong_quan_ly_nguoi_dung(): void
+    public function test_TC_032_nhan_vien_quan_ly_hang_va_don_nhung_khong_quan_ly_nguoi_dung(): void
     {
         $staff = User::factory()->staff()->create();
         $target = User::factory()->create();
@@ -85,7 +85,7 @@ class AdminTest extends TestCase
         $this->assertSame(UserRole::Customer, $target->fresh()->role);
     }
 
-    public function test_quan_tri_vien_doi_vai_tro_va_khoa_tai_khoan_nguoi_khac_nhung_khong_tu_khoa_minh(): void
+    public function test_TC_033_quan_tri_vien_doi_vai_tro_va_khoa_tai_khoan_nguoi_khac_nhung_khong_tu_khoa_minh(): void
     {
         $admin = User::factory()->admin()->create();
         $target = User::factory()->create();
@@ -108,7 +108,7 @@ class AdminTest extends TestCase
 
     // ---------- Sản phẩm ----------
 
-    public function test_them_sua_san_pham(): void
+    public function test_TC_034_them_sua_san_pham(): void
     {
         $staff = User::factory()->staff()->create();
 
@@ -131,7 +131,7 @@ class AdminTest extends TestCase
         $this->get('/admin/products?q=OB-9001&state=out')->assertOk()->assertSee('Máy Đổi Tên');
     }
 
-    public function test_san_pham_bao_loi_khi_bo_trong_sai_dinh_dang_hoac_trung_ma(): void
+    public function test_TC_035_san_pham_bao_loi_khi_bo_trong_sai_dinh_dang_hoac_trung_ma(): void
     {
         $staff = User::factory()->staff()->create();
         Product::factory()->create(['sku' => 'OB-0001']);
@@ -153,7 +153,7 @@ class AdminTest extends TestCase
         $this->get('/admin/products/khong-ton-tai/edit')->assertNotFound();
     }
 
-    public function test_tai_anh_san_pham(): void
+    public function test_TC_036_tai_anh_san_pham(): void
     {
         $staff = User::factory()->staff()->create();
 
@@ -167,7 +167,7 @@ class AdminTest extends TestCase
         File::delete(public_path($product->image));
     }
 
-    public function test_xoa_san_pham_chua_ban_thi_xoa_han_da_ban_thi_chi_ngung_ban(): void
+    public function test_TC_037_xoa_san_pham_chua_ban_thi_xoa_han_da_ban_thi_chi_ngung_ban(): void
     {
         $staff = User::factory()->staff()->create();
         $fresh = Product::factory()->create();
@@ -183,7 +183,7 @@ class AdminTest extends TestCase
 
     // ---------- Hãng, danh mục ----------
 
-    public function test_them_sua_xoa_hang_va_chan_trung_ten(): void
+    public function test_TC_038_them_sua_xoa_hang_va_chan_trung_ten(): void
     {
         $staff = User::factory()->staff()->create();
 
@@ -200,7 +200,7 @@ class AdminTest extends TestCase
         $this->assertNull(Brand::find($brand->id));
     }
 
-    public function test_khong_xoa_duoc_hang_hoac_danh_muc_con_san_pham(): void
+    public function test_TC_039_khong_xoa_duoc_hang_hoac_danh_muc_con_san_pham(): void
     {
         $staff = User::factory()->staff()->create();
         $product = Product::factory()->create();
@@ -212,7 +212,7 @@ class AdminTest extends TestCase
         $this->assertNotNull(Category::find($product->category_id));
     }
 
-    public function test_them_danh_muc(): void
+    public function test_TC_040_them_danh_muc(): void
     {
         $staff = User::factory()->staff()->create();
 
@@ -223,7 +223,7 @@ class AdminTest extends TestCase
 
     // ---------- Đơn hàng ----------
 
-    public function test_xu_ly_don_theo_dung_thu_tu_va_cong_so_luong_da_ban(): void
+    public function test_TC_041_xu_ly_don_theo_dung_thu_tu_va_cong_so_luong_da_ban(): void
     {
         $staff = User::factory()->staff()->create();
         $product = Product::factory()->create(['stock' => 8]);
@@ -244,7 +244,7 @@ class AdminTest extends TestCase
         $this->patch('/admin/orders/'.$order->id.'/status', ['status' => 'khong-co'])->assertSessionHasErrors('status');
     }
 
-    public function test_huy_don_can_ly_do_va_tra_hang_ve_kho(): void
+    public function test_TC_042_huy_don_can_ly_do_va_tra_hang_ve_kho(): void
     {
         $staff = User::factory()->staff()->create();
         $product = Product::factory()->create(['stock' => 8]);
@@ -258,7 +258,7 @@ class AdminTest extends TestCase
         $this->assertSame(11, $product->fresh()->stock);
     }
 
-    public function test_tim_va_loc_don_hang(): void
+    public function test_TC_043_tim_va_loc_don_hang(): void
     {
         $staff = User::factory()->staff()->create();
         $product = Product::factory()->create();
@@ -269,5 +269,94 @@ class AdminTest extends TestCase
         $this->get('/admin/orders?q='.$done->code)->assertSee($done->code)->assertDontSee($pending->code);
         $this->get('/admin/orders/'.$done->id)->assertOk()->assertSee('không đổi được nữa');
         $this->get('/admin/orders/999999')->assertNotFound();
+    }
+
+    public function test_TC_058_tao_sua_xoa_danh_muc_va_tao_slug_hang_khong_trung(): void
+    {
+        $staff = User::factory()->staff()->create();
+        $this->actingAs($staff);
+
+        $this->post('/admin/categories', ['name' => 'Danh mục mới', 'description' => 'Mô tả ban đầu'])
+            ->assertRedirect('/admin/categories');
+        $category = Category::where('slug', 'danh-muc-moi')->firstOrFail();
+        $this->put('/admin/categories/'.$category->id, [
+            'name' => 'Danh mục đã sửa',
+            'description' => 'Mô tả mới',
+        ])->assertSessionHas('success');
+        $this->assertSame('danh-muc-da-sua', $category->fresh()->slug);
+        $this->assertSame('Mô tả mới', $category->fresh()->description);
+        $this->delete('/admin/categories/'.$category->id)->assertSessionHas('success');
+        $this->assertNull(Category::find($category->id));
+
+        $this->post('/admin/brands', ['name' => 'Sao Mai']);
+        $this->post('/admin/brands', ['name' => 'Sao-Mai']);
+        $this->assertDatabaseHas('brands', ['slug' => 'sao-mai']);
+        $this->assertDatabaseHas('brands', ['slug' => 'sao-mai-2']);
+    }
+
+    public function test_TC_059_quan_tri_tim_loc_va_phan_trang_san_pham(): void
+    {
+        $staff = User::factory()->staff()->create();
+        $brand = Brand::factory()->create();
+        $category = Category::factory()->create();
+        Product::factory()->create([
+            'name' => 'Máy khớp điều kiện',
+            'sku' => 'OB-FILTER-1',
+            'brand_id' => $brand->id,
+            'category_id' => $category->id,
+            'stock' => 0,
+        ]);
+        Product::factory()->create(['name' => 'Máy khác', 'sku' => 'OB-FILTER-2']);
+        Product::factory()->count(10)->create();
+
+        $this->actingAs($staff)->get('/admin/products?q=OB-FILTER-1&state=out')
+            ->assertOk()
+            ->assertSee('Máy khớp điều kiện')
+            ->assertDontSee('Máy khác');
+        $this->get('/admin/products?page=2')
+            ->assertOk()
+            ->assertSee('Đang xem 11 đến 12');
+    }
+
+    public function test_TC_060_quan_tri_loc_nguoi_dung_va_mo_khoa_tai_khoan(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $customer = User::factory()->create(['name' => 'Khách mục tiêu', 'email' => 'muctieu@example.com']);
+        $staff = User::factory()->staff()->create();
+        $locked = User::factory()->locked()->create(['email' => 'khoa@example.com']);
+
+        $this->actingAs($admin)->get('/admin/users?q=muctieu&role=customer')
+            ->assertOk()
+            ->assertSee($customer->email)
+            ->assertDontSee($staff->email);
+        $this->patch('/admin/users/'.$locked->id.'/toggle')->assertSessionHas('success');
+        $this->assertTrue($locked->fresh()->is_active);
+    }
+
+    public function test_TC_061_nhan_vien_duoc_xem_don_khach_khac_nhung_khach_bi_tu_choi(): void
+    {
+        $staff = User::factory()->staff()->create();
+        $customer = User::factory()->create();
+        $product = Product::factory()->create();
+        $order = $this->orderFor($product);
+
+        $this->actingAs($staff)->get('/admin/orders/'.$order->id)
+            ->assertOk()
+            ->assertSee($order->code);
+        $this->actingAs($customer)->get('/admin/orders/'.$order->id)->assertForbidden();
+    }
+
+    public function test_TC_062_tong_quan_quan_tri_hien_thi_so_lieu_tu_co_so_du_lieu(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $product = Product::factory()->create(['stock' => 3]);
+        $this->orderFor($product, 1, OrderStatus::Pending);
+
+        $this->actingAs($admin)->get('/admin')
+            ->assertOk()
+            ->assertViewHas('orderCount', 1)
+            ->assertViewHas('pendingCount', 1)
+            ->assertViewHas('productCount', 1)
+            ->assertViewHas('customerCount', 1);
     }
 }

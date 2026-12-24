@@ -24,7 +24,7 @@ class CartCheckoutTest extends TestCase
         ], $override);
     }
 
-    public function test_them_cap_nhat_va_bo_san_pham_trong_gio(): void
+    public function test_TC_021_them_cap_nhat_va_bo_san_pham_trong_gio(): void
     {
         $product = Product::factory()->create(['stock' => 10]);
 
@@ -41,7 +41,7 @@ class CartCheckoutTest extends TestCase
         $this->get('/cart')->assertSee('Giỏ hàng đang trống');
     }
 
-    public function test_gio_hang_khong_vuot_qua_ton_kho_va_gioi_han_5_chiec(): void
+    public function test_TC_022_gio_hang_khong_vuot_qua_ton_kho_va_gioi_han_5_chiec(): void
     {
         $few = Product::factory()->create(['stock' => 2]);
         $many = Product::factory()->create(['stock' => 50]);
@@ -61,7 +61,7 @@ class CartCheckoutTest extends TestCase
         $this->post('/cart/'.$many->slug, ['quantity' => -1])->assertSessionHasErrors('quantity');
     }
 
-    public function test_khach_chua_dang_nhap_khong_dat_hang_duoc(): void
+    public function test_TC_023_khach_chua_dang_nhap_khong_dat_hang_duoc(): void
     {
         $product = Product::factory()->create();
         $this->post('/cart/'.$product->slug);
@@ -71,7 +71,7 @@ class CartCheckoutTest extends TestCase
         $this->assertSame(0, Order::count());
     }
 
-    public function test_dat_hang_bao_loi_khi_thieu_hoac_sai_thong_tin(): void
+    public function test_TC_024_dat_hang_bao_loi_khi_thieu_hoac_sai_thong_tin(): void
     {
         $user = User::factory()->create();
         $product = Product::factory()->create();
@@ -86,7 +86,7 @@ class CartCheckoutTest extends TestCase
         $this->assertSame(10, $product->fresh()->stock);
     }
 
-    public function test_dat_hang_thanh_cong_tru_kho_luu_gia_va_xoa_gio(): void
+    public function test_TC_025_dat_hang_thanh_cong_tru_kho_luu_gia_va_xoa_gio(): void
     {
         $user = User::factory()->create();
         $phone = Product::factory()->create(['name' => 'Máy Chính', 'price' => 12_000_000, 'sale_price' => 10_000_000, 'stock' => 5]);
@@ -111,7 +111,7 @@ class CartCheckoutTest extends TestCase
         $this->assertSame(10_000_000, $order->items()->first()->unit_price);
     }
 
-    public function test_don_duoi_2_trieu_tinh_phi_giao_hang(): void
+    public function test_TC_026_don_duoi_2_trieu_tinh_phi_giao_hang(): void
     {
         $user = User::factory()->create();
         $cable = Product::factory()->create(['price' => 300_000, 'stock' => 5]);
@@ -125,7 +125,7 @@ class CartCheckoutTest extends TestCase
         $this->assertSame(630_000, $order->total);
     }
 
-    public function test_khong_dat_duoc_khi_kho_khong_con_du_hang(): void
+    public function test_TC_027_khong_dat_duoc_khi_kho_khong_con_du_hang(): void
     {
         $user = User::factory()->create();
         $product = Product::factory()->create(['stock' => 3]);
@@ -139,7 +139,7 @@ class CartCheckoutTest extends TestCase
         $this->assertSame(1, $product->fresh()->stock);
     }
 
-    public function test_khach_chi_xem_duoc_don_cua_chinh_minh(): void
+    public function test_TC_028_khach_chi_xem_duoc_don_cua_chinh_minh(): void
     {
         $owner = User::factory()->create();
         $other = User::factory()->create();
@@ -155,7 +155,7 @@ class CartCheckoutTest extends TestCase
         $this->actingAs($owner)->get('/account/orders/999999')->assertNotFound();
     }
 
-    public function test_khach_huy_don_cho_xac_nhan_thi_hang_tra_ve_kho(): void
+    public function test_TC_029_khach_huy_don_cho_xac_nhan_thi_hang_tra_ve_kho(): void
     {
         $user = User::factory()->create();
         $product = Product::factory()->create(['stock' => 5]);
@@ -171,7 +171,7 @@ class CartCheckoutTest extends TestCase
         $this->assertSame(5, $product->fresh()->stock);
     }
 
-    public function test_khach_khong_tu_huy_duoc_don_da_xac_nhan(): void
+    public function test_TC_030_khach_khong_tu_huy_duoc_don_da_xac_nhan(): void
     {
         $user = User::factory()->create();
         $product = Product::factory()->create(['stock' => 5]);
@@ -184,5 +184,83 @@ class CartCheckoutTest extends TestCase
 
         $this->assertSame(OrderStatus::Confirmed, $order->fresh()->status);
         $this->assertSame(4, $product->fresh()->stock);
+    }
+
+    public function test_TC_053_cap_nhat_gio_gioi_han_so_luong_va_xoa_khi_bang_khong(): void
+    {
+        $product = Product::factory()->create(['stock' => 8]);
+
+        $this->post('/cart/'.$product->slug, ['quantity' => 2]);
+        $this->patch('/cart/'.$product->slug, ['quantity' => 99])
+            ->assertSessionHas('error');
+        $this->assertSame(5, session('cart')[$product->id]);
+
+        $this->patch('/cart/'.$product->slug, ['quantity' => 0])
+            ->assertSessionHas('success');
+        $this->assertSame([], session('cart'));
+        $this->assertSame(8, $product->fresh()->stock);
+    }
+
+    public function test_TC_054_san_pham_ngung_ban_duoc_loai_khoi_gio(): void
+    {
+        $product = Product::factory()->create();
+        $this->post('/cart/'.$product->slug);
+
+        $product->update(['is_active' => false]);
+        $this->get('/cart')->assertOk()->assertSee('Giỏ hàng đang trống');
+
+        $this->assertSame([], session('cart'));
+    }
+
+    public function test_TC_055_checkout_gio_trong_quay_ve_gio_hang(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/checkout')
+            ->assertRedirect('/cart')
+            ->assertSessionHas('error');
+        $this->actingAs($user)->post('/checkout', $this->checkoutData())
+            ->assertRedirect('/cart')
+            ->assertSessionHas('error');
+        $this->assertSame(0, Order::count());
+    }
+
+    public function test_TC_056_don_dat_dung_muc_mien_phi_giao_hang(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->create(['price' => 1_000_000, 'stock' => 2]);
+        $this->actingAs($user)->post('/cart/'.$product->slug, ['quantity' => 2]);
+
+        $this->post('/checkout', $this->checkoutData())->assertRedirect();
+
+        $order = Order::with('items')->firstOrFail();
+        $this->assertSame(2_000_000, $order->subtotal);
+        $this->assertSame(0, $order->shipping_fee);
+        $this->assertSame(2_000_000, $order->total);
+        $this->assertSame(0, $product->fresh()->stock);
+    }
+
+    public function test_TC_057_dat_hang_chuyen_khoan_luu_ghi_chu_va_thong_tin_nguoi_nhan(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->create();
+        $this->actingAs($user)->post('/cart/'.$product->slug);
+
+        $this->post('/checkout', $this->checkoutData([
+            'receiver_name' => 'Người nhận khác',
+            'note' => 'Gọi trước khi giao',
+            'payment_method' => 'bank',
+        ]))->assertRedirect();
+
+        $order = Order::firstOrFail();
+        $this->assertSame($user->id, $order->user_id);
+        $this->assertSame('Người nhận khác', $order->receiver_name);
+        $this->assertSame('Gọi trước khi giao', $order->note);
+        $this->assertSame('bank', $order->payment_method);
+        $this->assertDatabaseHas('order_items', [
+            'order_id' => $order->id,
+            'product_id' => $product->id,
+            'quantity' => 1,
+        ]);
     }
 }

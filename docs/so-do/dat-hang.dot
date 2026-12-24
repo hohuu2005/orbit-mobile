@@ -1,0 +1,25 @@
+digraph A {
+  rankdir=TB; nodesep=0.35; ranksep=0.42; bgcolor="white";
+  node [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=12, fillcolor="#F3F4F8", color="#12122A", margin="0.18,0.09"];
+  edge [fontname="Liberation Sans", fontsize=11, color="#12122A"];
+  s [shape=circle, label="", width=0.22, fillcolor="#12122A"];
+  a1 [label="Khách chọn sản phẩm, bấm Thêm vào giỏ"];
+  d1 [shape=diamond, style=filled, fillcolor="#FFF1CC", label="Còn hàng và\nchưa quá 5 chiếc?"];
+  a2 [label="Lưu vào giỏ hàng (session)"];
+  e1 [label="Báo lỗi, giữ số lượng tối đa cho phép", fillcolor="#FDE3E0"];
+  a3 [label="Khách bấm Tiến hành đặt hàng"];
+  d2 [shape=diamond, style=filled, fillcolor="#FFF1CC", label="Đã đăng nhập?"];
+  a4 [label="Chuyển tới trang đăng nhập,\nđăng nhập xong quay lại"];
+  a5 [label="Nhập người nhận, số điện thoại,\nđịa chỉ, hình thức thanh toán"];
+  d3 [shape=diamond, style=filled, fillcolor="#FFF1CC", label="Dữ liệu hợp lệ?"];
+  e2 [label="Hiện lỗi cạnh từng ô, giữ dữ liệu đã nhập", fillcolor="#FDE3E0"];
+  d4 [shape=diamond, style=filled, fillcolor="#FFF1CC", label="Kho còn đủ hàng?\n(khóa dòng trong transaction)"];
+  e3 [label="Quay lại giỏ hàng kèm thông báo", fillcolor="#FDE3E0"];
+  a6 [label="Tạo đơn + dòng đơn (lưu tên, giá lúc đặt)\nTrừ tồn kho, tính phí giao hàng, xóa giỏ", fillcolor="#DDF5EA"];
+  a7 [label="Hiện trang chi tiết đơn, trạng thái Chờ xác nhận"];
+  t [shape=doublecircle, label="", width=0.18, fillcolor="#12122A"];
+  s -> a1 -> d1; d1 -> a2 [label=" có "]; d1 -> e1 [label=" không "]; a2 -> a3 -> d2;
+  d2 -> a5 [label=" rồi "]; d2 -> a4 [label=" chưa "]; a4 -> a5; a5 -> d3;
+  d3 -> d4 [label=" có "]; d3 -> e2 [label=" không "]; e2 -> a5 [constraint=false];
+  d4 -> a6 [label=" đủ "]; d4 -> e3 [label=" thiếu "]; a6 -> a7 -> t;
+}

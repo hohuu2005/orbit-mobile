@@ -1,0 +1,33 @@
+digraph UC {
+  rankdir=LR; splines=true; nodesep=0.18; ranksep=1.3; bgcolor="white";
+  node [fontname="Liberation Sans", fontsize=13];
+  edge [fontname="Liberation Sans", fontsize=11, color="#5A5E7E", arrowhead=none];
+
+  node [shape=box, style="rounded,filled", fillcolor="#12122A", fontcolor="white", width=1.9, height=0.6];
+  guest [label="Khách vãng lai"]; customer [label="Khách hàng"];
+  staff [label="Nhân viên"]; admin [label="Quản trị viên"];
+
+  subgraph cluster_sys {
+    label="Hệ thống ORBIT Mobile"; fontname="Liberation Sans"; fontsize=15; style="rounded"; color="#5B3DF5"; penwidth=1.6;
+    node [shape=ellipse, style=filled, fillcolor="#ECE8FF", fontcolor="#12122A", width=3.2, height=0.5];
+    subgraph cluster_a { label=""; style=invis;
+      u1 [label="Xem, tìm kiếm, lọc, sắp xếp sản phẩm"]; u2 [label="Xem chi tiết sản phẩm"]; u3 [label="So sánh sản phẩm"];
+      u4 [label="Dùng trợ lý chọn máy"]; u5 [label="Quản lý giỏ hàng"]; u6 [label="Đăng ký tài khoản"]; u7 [label="Đăng nhập, đăng xuất"];
+      u8 [label="Đặt hàng"]; u9 [label="Xem đơn hàng của mình"]; u10 [label="Hủy đơn chờ xác nhận"]; u11 [label="Sửa hồ sơ, đổi mật khẩu"];
+    }
+    subgraph cluster_b { label=""; style=invis;
+      node [fillcolor="#D8F3F5"];
+      a1 [label="Xem tổng quan bán hàng"]; a2 [label="Quản lý sản phẩm"]; a3 [label="Quản lý hãng"]; a4 [label="Quản lý danh mục"];
+      a5 [label="Xử lý đơn hàng"]; a6 [label="Quản lý người dùng\n(đổi vai trò, khóa tài khoản)", fillcolor="#FFF1CC"];
+    }
+  }
+  guest -> {u1 u2 u3 u4 u5 u6 u7};
+  customer -> {u8 u9 u10 u11};
+  {a1 a2 a3 a4 a5} -> staff;
+  a6 -> admin;
+  customer -> guest [arrowhead=onormal, label="kế thừa", constraint=false];
+  admin -> staff [arrowhead=onormal, label="kế thừa", constraint=false];
+  {rank=same; guest; customer}
+  {rank=same; staff; admin}
+  u1 -> a1 [style=invis]; u8 -> a5 [style=invis];
+}

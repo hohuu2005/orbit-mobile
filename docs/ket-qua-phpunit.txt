@@ -1,0 +1,64 @@
+PHPUnit 12.5.42 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.6
+Configuration: ./phpunit.xml
+
+Time: 00:01.460, Memory: 58.50 MB
+
+Admin (Tests\Feature\Admin)
+ ✔ Khach hang khong vao duoc trang quan tri
+ ✔ Nhan vien quan ly hang va don nhung khong quan ly nguoi dung
+ ✔ Quan tri vien doi vai tro va khoa tai khoan nguoi khac nhung khong tu khoa minh
+ ✔ Them sua san pham
+ ✔ San pham bao loi khi bo trong sai dinh dang hoac trung ma
+ ✔ Tai anh san pham
+ ✔ Xoa san pham chua ban thi xoa han da ban thi chi ngung ban
+ ✔ Them sua xoa hang va chan trung ten
+ ✔ Khong xoa duoc hang hoac danh muc con san pham
+ ✔ Them danh muc
+ ✔ Xu ly don theo dung thu tu va cong so luong da ban
+ ✔ Huy don can ly do va tra hang ve kho
+ ✔ Tim va loc don hang
+
+Auth (Tests\Feature\Auth)
+ ✔ Trang dang nhap va dang ky mo duoc
+ ✔ Dang ky thanh cong tao tai khoan khach hang va dang nhap luon
+ ✔ Khong the tu gan quyen quan tri khi dang ky
+ ✔ Dang ky bao loi khi bo trong sai dinh dang hoac trung email
+ ✔ Dang nhap dung thi vao duoc sai thi bao loi
+ ✔ Nhan vien dang nhap duoc dua toi trang quan tri
+ ✔ Tai khoan bi khoa khong dang nhap duoc
+ ✔ Tai khoan dang dung ma bi khoa thi bi dang xuat
+ ✔ Dang xuat
+ ✔ Khach chua dang nhap bi chuyen ve trang dang nhap
+ ✔ Doi mat khau can dung mat khau hien tai
+
+Cart Checkout (Tests\Feature\CartCheckout)
+ ✔ Them cap nhat va bo san pham trong gio
+ ✔ Gio hang khong vuot qua ton kho va gioi han 5 chiec
+ ✔ Khach chua dang nhap khong dat hang duoc
+ ✔ Dat hang bao loi khi thieu hoac sai thong tin
+ ✔ Dat hang thanh cong tru kho luu gia va xoa gio
+ ✔ Don duoi 2 trieu tinh phi giao hang
+ ✔ Khong dat duoc khi kho khong con du hang
+ ✔ Khach chi xem duoc don cua chinh minh
+ ✔ Khach huy don cho xac nhan thi hang tra ve kho
+ ✔ Khach khong tu huy duoc don da xac nhan
+
+Order Status (Tests\Unit\OrderStatus)
+ ✔ Don cho xac nhan chi chuyen duoc sang xac nhan hoac huy
+ ✔ Don da hoan thanh hoac da huy khong doi duoc nua
+ ✔ Khong duoc quay nguoc trang thai
+
+Shop (Tests\Feature\Shop)
+ ✔ Trang chu va trang chi tiet hien san pham
+ ✔ Tim kiem theo tu khoa
+ ✔ Loc theo hang khoang gia va con hang
+ ✔ Loc gia dung gia khuyen mai
+ ✔ Sap xep theo gia tang dan
+ ✔ Phan trang 12 san pham moi trang
+ ✔ San pham ngung ban hoac khong ton tai tra ve 404
+ ✔ Tro ly chon may chi goi y may trong ngan sach va con hang
+ ✔ So sanh toi da ba san pham
+
+OK (46 tests, 296 assertions)

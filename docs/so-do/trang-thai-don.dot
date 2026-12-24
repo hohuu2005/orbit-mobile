@@ -1,0 +1,12 @@
+digraph S {
+  rankdir=LR; nodesep=0.6; ranksep=0.9; bgcolor="white";
+  node [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=13, margin="0.2,0.12", color="#12122A"];
+  edge [fontname="Liberation Sans", fontsize=11, color="#12122A"];
+  start [shape=circle, label="", width=0.22, style=filled, fillcolor="#12122A"];
+  p [label="Chờ xác nhận", fillcolor="#FFF1CC"]; c [label="Đã xác nhận", fillcolor="#ECE8FF"]; s [label="Đang giao", fillcolor="#D8F3F5"];
+  d [label="Hoàn thành", fillcolor="#DDF5EA"]; x [label="Đã hủy", fillcolor="#FDE3E0"];
+  start -> p [label=" khách đặt hàng\n trừ tồn kho "];
+  p -> c [label=" nhân viên xác nhận "]; c -> s [label=" giao cho vận chuyển "]; s -> d [label=" giao thành công\n cộng số đã bán "];
+  p -> x [label=" khách hoặc nhân viên hủy\n hoàn tồn kho "]; c -> x [label=" nhân viên hủy "]; s -> x [label=" nhân viên hủy "];
+  {rank=same; d; x}
+}

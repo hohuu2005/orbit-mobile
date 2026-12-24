@@ -1,0 +1,71 @@
+digraph ERD {
+  rankdir=LR; nodesep=0.5; ranksep=1.1; bgcolor="white";
+  node [shape=plaintext, fontname="Liberation Sans", fontsize=12];
+  edge [fontname="Liberation Sans", fontsize=12, color="#12122A", arrowhead=crow, arrowtail=tee, dir=both];
+
+  users [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#12122A">
+    <tr><td bgcolor="#12122A" colspan="2"><font color="white"><b>users (người dùng)</b></font></td></tr>
+    <tr><td align="left"><b>id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">name</td><td align="left">họ tên</td></tr>
+    <tr><td align="left">email</td><td align="left">duy nhất</td></tr>
+    <tr><td align="left">phone, address</td><td align="left"></td></tr>
+    <tr><td align="left">role</td><td align="left">admin / staff / customer</td></tr>
+    <tr><td align="left">is_active</td><td align="left">khóa hay chưa</td></tr>
+    <tr><td align="left">password</td><td align="left">đã băm</td></tr></table>>];
+
+  orders [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#12122A">
+    <tr><td bgcolor="#12122A" colspan="2"><font color="white"><b>orders (đơn hàng)</b></font></td></tr>
+    <tr><td align="left"><b>id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">code</td><td align="left">mã đơn, duy nhất</td></tr>
+    <tr><td align="left"><i>user_id</i></td><td align="left">FK đến users</td></tr>
+    <tr><td align="left">receiver_name, receiver_phone</td><td align="left"></td></tr>
+    <tr><td align="left">shipping_address, note</td><td align="left"></td></tr>
+    <tr><td align="left">payment_method</td><td align="left">cod / bank</td></tr>
+    <tr><td align="left">status</td><td align="left">5 trạng thái</td></tr>
+    <tr><td align="left">subtotal, shipping_fee, total</td><td align="left"></td></tr>
+    <tr><td align="left">cancel_reason</td><td align="left"></td></tr></table>>];
+
+  order_items [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#12122A">
+    <tr><td bgcolor="#12122A" colspan="2"><font color="white"><b>order_items (dòng đơn hàng)</b></font></td></tr>
+    <tr><td align="left"><b>id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left"><i>order_id</i></td><td align="left">FK đến orders</td></tr>
+    <tr><td align="left"><i>product_id</i></td><td align="left">FK đến products, cho phép rỗng</td></tr>
+    <tr><td align="left">product_name</td><td align="left">tên lúc đặt</td></tr>
+    <tr><td align="left">unit_price</td><td align="left">giá lúc đặt</td></tr>
+    <tr><td align="left">quantity, line_total</td><td align="left"></td></tr></table>>];
+
+  products [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#12122A">
+    <tr><td bgcolor="#5B3DF5" colspan="2"><font color="white"><b>products (sản phẩm)</b></font></td></tr>
+    <tr><td align="left"><b>id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left"><i>brand_id</i></td><td align="left">FK đến brands</td></tr>
+    <tr><td align="left"><i>category_id</i></td><td align="left">FK đến categories</td></tr>
+    <tr><td align="left">sku</td><td align="left">mã sản phẩm, duy nhất</td></tr>
+    <tr><td align="left">name, slug</td><td align="left">slug duy nhất</td></tr>
+    <tr><td align="left">price, sale_price</td><td align="left"></td></tr>
+    <tr><td align="left">stock, sold_count</td><td align="left"></td></tr>
+    <tr><td align="left">image, color_name, color_hex</td><td align="left"></td></tr>
+    <tr><td align="left">chip, ram_gb, storage_gb</td><td align="left"></td></tr>
+    <tr><td align="left">screen_inch, battery_mah, camera_mp</td><td align="left"></td></tr>
+    <tr><td align="left">description</td><td align="left"></td></tr>
+    <tr><td align="left">is_featured, is_active</td><td align="left"></td></tr></table>>];
+
+  brands [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#12122A">
+    <tr><td bgcolor="#5B3DF5" colspan="2"><font color="white"><b>brands (hãng)</b></font></td></tr>
+    <tr><td align="left"><b>id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">name, slug</td><td align="left">duy nhất</td></tr>
+    <tr><td align="left">country, description</td><td align="left"></td></tr></table>>];
+
+  categories [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#12122A">
+    <tr><td bgcolor="#5B3DF5" colspan="2"><font color="white"><b>categories (danh mục)</b></font></td></tr>
+    <tr><td align="left"><b>id</b></td><td align="left">PK</td></tr>
+    <tr><td align="left">name, slug</td><td align="left">duy nhất</td></tr>
+    <tr><td align="left">description</td><td align="left"></td></tr></table>>];
+
+  users -> orders [label=" 1 - n "];
+  orders -> order_items [label=" 1 - n "];
+  brands -> products [label=" 1 - n "];
+  categories -> products [label=" 1 - n "];
+  products -> order_items [label=" 1 - n ", constraint=false];
+  {rank=same; brands; categories; users}
+  {rank=same; products; orders}
+}

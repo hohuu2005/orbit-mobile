@@ -1,0 +1,17 @@
+digraph F {
+  rankdir=TB; splines=line; nodesep=0.25; ranksep=0.7; bgcolor="white";
+  node [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=12, fillcolor="#F3F4F8", color="#12122A", margin="0.15,0.08"];
+  edge [color="#5A5E7E", arrowhead=none, tailport=s, headport=n];
+  root [label="Website bán điện thoại ORBIT Mobile", fillcolor="#12122A", fontcolor=white, fontsize=14];
+  node [fillcolor="#5B3DF5", fontcolor=white];
+  g1 [label="1. Tài khoản"]; g2 [label="2. Cửa hàng"]; g3 [label="3. Mua hàng"]; g4 [label="4. Quản trị hàng hóa"]; g5 [label="5. Quản trị bán hàng"]; g6 [label="6. Quản trị hệ thống"];
+  root -> {g1 g2 g3 g4 g5 g6};
+  node [fillcolor="#F3F4F8", fontcolor="#12122A"];
+  f1 [label="Đăng ký\lĐăng nhập\lĐăng xuất\lSửa hồ sơ\lĐổi mật khẩu\l"];
+  f2 [label="Trang chủ\lDanh sách sản phẩm\lTìm kiếm, lọc, sắp xếp\lPhân trang\lChi tiết sản phẩm\lSo sánh (tối đa 3)\lTrợ lý chọn máy\l"];
+  f3 [label="Giỏ hàng\lĐặt hàng\lXem đơn của tôi\lHủy đơn chờ xác nhận\l"];
+  f4 [label="Sản phẩm (thêm, sửa, xóa)\lTải ảnh sản phẩm\lHãng (thêm, sửa, xóa)\lDanh mục (thêm, sửa, xóa)\lCảnh báo sắp hết hàng\l"];
+  f5 [label="Tổng quan doanh thu\lDanh sách đơn hàng\lTìm, lọc đơn hàng\lCập nhật trạng thái đơn\lHủy đơn, hoàn kho\l"];
+  f6 [label="Danh sách người dùng\lĐổi vai trò\lKhóa, mở khóa tài khoản\l"];
+  g1 -> f1; g2 -> f2; g3 -> f3; g4 -> f4; g5 -> f5; g6 -> f6;
+}
